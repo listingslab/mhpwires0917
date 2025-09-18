@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listings Lab — Wireframes</title>
+  <style>
+    :root{--bg:#f7f8fa;--panel:#ffffff;--muted:#6b7280;--border:#e5e7eb;--brand:#0ea5e9;--brand-d:#0284c7;--accent:#10b981;--error:#ef4444;--ok:#10b981}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0f172a}
+    header{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--border)}
+    .container{max-width:1200px;margin:0 auto;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .tab{padding:8px 12px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;font-size:14px;text-decoration:none;color:#0f172a}
+    .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .view{display:none;padding:20px}
+    .view.active{display:block}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+    .grid{display:grid;gap:16px}
+    .two{grid-template-columns:1.2fr 1fr}
+    .hero{height:260px;border:1px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;background:#eef6ff}
+    .k{display:flex;gap:8px;align-items:center;color:#6b7280;font-size:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--brand);color:#fff;background:var(--brand);padding:10px 14px;border-radius:10px;cursor:pointer;text-decoration:none}
+    .btn.alt{background:#fff;color:#0ea5e9}
+    .btn.green{border-color:var(--accent);background:var(--accent)}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid var(--border);background:#fff;color:#334155}
+    .badge.unknown{border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+    .badge.pass{border-color:#bbf7d0;background:#ecfdf5;color:#065f46}
+    .badge.fail{border-color:#fecaca;background:#fef2f2;color:#7f1d1d}
+    .amenities{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .amenity{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px;background:#fcfcfc}
+    .results-wrap{display:grid;grid-template-columns:280px 1fr;gap:16px}
+    .filters{position:sticky;top:88px;align-self:start}
+    .map{height:280px;border:1px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;background:#f0f9ff}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .card{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;display:grid;gap:8px}
+    .card h4{margin:0}
+    .card .meta{font-size:13px;color:#6b7280}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .switch{display:flex;align-items:center;gap:8px}
+    .switch input{accent-color:var(--brand)}
+    .crumbs{display:flex;gap:6px;align-items:center;color:#475569;font-size:13px}
+    .crumbs a{color:#0369a1;text-decoration:none}
+    footer{background:var(--panel);border-top:1px solid var(--border);padding:20px;text-align:center;margin-top:20px}
+    #tests{position:fixed;right:16px;bottom:16px;max-width:380px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.15); z-index: 9999;}
+    #tests h4{margin:0 0 8px 0}
+    .test-pass{color:#10b981}
+    .test-fail{color:#ef4444}
+    .muted{color:#64748b}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">🏠 Listings Lab</div>
+      <nav class="tabs" role="tablist" aria-label="Primary">
+        <a class="tab active" role="tab" aria-selected="true" aria-controls="home" id="tab-home" href="#home" onclick="showView('home');return false;">Home / Search</a>
+        <a class="tab" role="tab" aria-selected="false" aria-controls="results" id="tab-results" href="#results" onclick="showView('results');return false;">Results</a>
+        <a class="tab" role="tab" aria-selected="false" aria-controls="detail" id="tab-detail" href="#detail" onclick="showView('detail');return false;">Park Detail</a>
+        <a class="tab" role="tab" aria-selected="false" aria-controls="owner" id="tab-owner" href="#owner" onclick="showView('owner');return false;">Owner Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="view active container grid" role="tabpanel" aria-labelledby="tab-home">
+    <div class="panel"><h2>Find Mobile Home Parks Near You</h2></div>
+  </section>
+
+  <section id="results" class="view container" role="tabpanel" aria-labelledby="tab-results">
+    <div class="panel"><h2>Results</h2></div>
+  </section>
+
+  <section id="detail" class="view container grid" role="tabpanel" aria-labelledby="tab-detail">
+    <div class="panel"><h2>Park Detail</h2></div>
+  </section>
+
+  <section id="owner" class="view container grid" role="tabpanel" aria-labelledby="tab-owner">
+    <div class="panel"><h2>Owner Dashboard</h2></div>
+  </section>
+
+  <footer>© 2025 Listings Lab</footer>
+
+  <script>
+    function showView(id, opts){
+      const options = Object.assign({ pushHash: true }, opts || {});
+      const view = document.getElementById(id);
+      if(!view){ console.warn('[showView] no view with id', id); return false; }
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      view.classList.add('active');
+      document.querySelectorAll('.tab').forEach(t=>{
+        const isActive = t.getAttribute('href') === '#' + id;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      if(options.pushHash){
+        try{ history.replaceState(null, '', '#' + id); }catch(e){}
+      }
+      return true;
+    }
+    window.showView = showView;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const id = (location.hash||'').replace('#','') || 'home';
+      showView(id, {pushHash:false});
+    });
+    window.addEventListener('hashchange', () => {
+      const id = (location.hash||'').replace('#','');
+      if(id) showView(id, {pushHash:false});
+    });
+
+    (function(){
+      const results = [];
+      function test(name, fn){ try{ fn(); results.push({name, pass:true}); } catch(e){ results.push({name, pass:false, error:e}); } }
+      function assert(c, m){ if(!c) throw new Error(m||'Assertion failed'); }
+      test('showView is defined', ()=>{ assert(typeof window.showView === 'function'); });
+      test('switch to results', ()=>{
+        const ok = showView('results', {pushHash:false});
+        assert(ok === true); assert(document.getElementById('results').classList.contains('active'));
+      });
+      test('invalid id safe', ()=>{
+        const before = document.querySelector('.view.active');
+        const ok = showView('nope', {pushHash:false});
+        const after = document.querySelector('.view.active');
+        assert(ok === false); assert(before === after);
+      });
+      const panel = document.createElement('div'); panel.id='tests'; panel.className='panel';
+      panel.innerHTML = '<h4>🧪 UI Tests</h4><div id="test-body" class="muted">Running…</div>';
+      document.body.appendChild(panel);
+      const body = panel.querySelector('#test-body');
+      body.innerHTML = '<ul style="margin:0;padding-left:18px">' + results.map(r=>`<li class="${r.pass?'test-pass':'test-fail'}">${r.pass?'✔︎':'✖︎'} ${r.name}${r.pass?'':(' — '+(r.error&&r.error.message||r.error))}</li>`).join('') + '</ul>';
+    })();
+  </script>
+</body>
+</html>
